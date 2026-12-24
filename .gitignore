@@ -1,8 +1,4 @@
-build/
-.gradle/
-.kotlin/
 node_modules/
 dist/
-.env
 .idea/
 *.iml

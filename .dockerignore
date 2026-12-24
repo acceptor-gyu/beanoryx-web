@@ -1,6 +1,4 @@
 .git
-**/node_modules
-**/dist
-**/build
-**/.gradle
-**/.kotlin
+.github
+node_modules
+dist
