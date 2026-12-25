@@ -12,7 +12,7 @@ export interface Data {
   brews: BrewLog[]
 }
 
-/** 요청을 보내고 화면 데이터를 새로 읽는다. 저장됐으면 새로 읽기에 실패해도 true. */
+/** 요청을 보낸다. 저장되면 true이고, 화면 데이터는 이어서 따로 새로 읽는다. */
 export type Act = (method: string, path: string, body?: unknown) => Promise<boolean>
 
 const TABS = { beans: '원두', recipes: '레시피', brews: '기록', grinder: '분쇄도' } as const
@@ -46,7 +46,7 @@ export function App() {
       setData(await load())
       setError('')
     } catch (e) {
-      setError(notice + messageOf(e))
+      setError(notice || messageOf(e))
     }
   }, [])
   const act: Act = async (method, path, body) => {
@@ -56,8 +56,8 @@ export function App() {
       setError(messageOf(e))
       return false
     }
-    // 이미 저장됐으므로 여기서 실패로 알리면 다시 저장해 기록이 중복된다.
-    await refresh('변경한 내용은 저장됐지만 목록을 새로 읽지 못했습니다. ')
+    // 이미 저장됐으므로 새로 읽기가 느리거나 실패해도 저장 실패로 보이면 안 된다. 다시 저장하면 기록이 중복된다.
+    void refresh('변경한 내용은 저장됐지만 목록을 새로 읽지 못했습니다.')
     return true
   }
 

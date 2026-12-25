@@ -90,3 +90,6 @@ fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 12px; dis
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--line); font-weight: 400; }
 tr.mine > * { color: var(--accent); font-weight: 700; }
+
+/* 아래쪽 카드에서 저장해도 안내가 보이게 한다. */
+main > .error { position: fixed; inset: auto 12px 12px; z-index: 1; width: fit-content; max-width: calc(100% - 24px); margin: 0 auto; padding: 10px 16px; background: var(--card); border: 1px solid var(--danger); border-radius: 12px; }
