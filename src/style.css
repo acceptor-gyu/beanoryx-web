@@ -1,0 +1,95 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f6f4, #141815);
+  --card: light-dark(#fff, #1e2420);
+  --text: light-dark(#1b221d, #e8ede9);
+  --muted: light-dark(#5b665e, #9caaa0);
+  --line: light-dark(#d9e0db, #333c36);
+  --accent: light-dark(#2f6b4f, #7cc5a0);
+  --on-accent: light-dark(#fff, #10231a);
+  --rest: light-dark(#e2b866, #a37a2c);
+  --danger: light-dark(#a32a2a, #f19a9a);
+  font: 16px/1.5 system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+h1 { font-size: 1.2rem; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.05rem; overflow-wrap: anywhere; }
+p { overflow-wrap: anywhere; }
+a { color: var(--accent); }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding: 10px 16px; background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 1; }
+nav { display: flex; gap: 4px; }
+nav a { padding: 8px 12px; border-radius: 8px; color: var(--muted); text-decoration: none; }
+nav a[aria-current] { color: var(--accent); font-weight: 700; background: var(--bg); }
+main { max-width: 1040px; margin: 0 auto; padding: 20px 16px 48px; display: grid; gap: 16px; }
+
+button, input, select, textarea { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 8px 12px; min-height: 42px; }
+input, select, textarea { width: 100%; min-width: 0; }
+input[type='range'] { padding: 0; accent-color: var(--accent); }
+button { cursor: pointer; white-space: nowrap; }
+button:disabled { opacity: 0.6; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; min-height: 42px; }
+.filters { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.empty { color: var(--muted); padding: 32px 0; text-align: center; }
+.error { color: var(--danger); }
+.badge { padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); font-size: 0.9rem; }
+.badge.ready { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+.calendar { display: grid; grid-template-columns: minmax(70px, 160px) 1fr; gap: 6px 12px; align-items: center; }
+.calendar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9rem; }
+.ticks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 0.75rem; color: var(--muted); }
+.days { display: grid; grid-template-columns: repeat(28, 1fr); gap: 1px; height: 18px; }
+.days i { background: var(--line); }
+.days i.resting { background: var(--rest); }
+.days i.ready { background: var(--accent); }
+
+.stock { display: grid; gap: 4px; }
+meter { width: 100%; height: 12px; }
+.prices { list-style: none; padding: 0; display: grid; gap: 4px; }
+.prices li { display: grid; grid-template-columns: 1fr auto auto auto; gap: 10px; align-items: center; overflow-wrap: anywhere; }
+.steps { padding-left: 1.4em; }
+
+dialog { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: inherit; padding: 20px; }
+dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+dialog form { display: grid; gap: 14px; }
+dialog form > .actions { justify-content: flex-end; }
+.field { display: grid; gap: 4px; align-content: end; min-width: 0; }
+.field > span { font-size: 0.9rem; color: var(--muted); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: grid; gap: 8px; min-width: 0; }
+.step-row { display: grid; grid-template-columns: 1fr 72px 84px 42px; gap: 6px; }
+.step-row > * { padding-inline: 8px; }
+
+.timer { justify-items: center; text-align: center; padding: 28px 16px; }
+.clock { font-size: clamp(4rem, 22vw, 8rem); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.now { display: grid; font-size: 1.6rem; }
+.timer progress { width: min(100%, 420px); height: 12px; accent-color: var(--accent); }
+
+.brew { grid-template-columns: 1fr 110px; }
+.brew > div:first-child { display: grid; gap: 6px; justify-items: start; align-content: start; }
+.flavor { position: relative; aspect-ratio: 1; width: 100%; border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat, linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat, var(--bg); }
+.flavor.pickable { cursor: crosshair; touch-action: none; }
+.flavor i { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); transform: translate(-50%, 50%); }
+.flavor span { position: absolute; font-size: 0.75rem; color: var(--muted); pointer-events: none; }
+.axis-y { top: 2px; left: 6px; }
+.axis-x { bottom: 2px; right: 6px; }
+.flavor-input { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--line); font-weight: 400; }
+tr.mine > * { color: var(--accent); font-weight: 700; }
+
+/* 아래쪽 카드에서 저장해도 안내가 보이게 한다. */
+main > .error { position: fixed; inset: auto 12px 12px; z-index: 1; width: fit-content; max-width: calc(100% - 24px); margin: 0 auto; padding: 10px 16px; background: var(--card); border: 1px solid var(--danger); border-radius: 12px; }
