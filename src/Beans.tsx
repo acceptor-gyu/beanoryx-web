@@ -130,14 +130,15 @@ function BeanCard(props: { bean: Bean; prices: PriceQuote[]; act: Act; onEdit: (
 
 function BeanForm({ bean, act, onClose }: { bean?: Bean; act: Act; onClose: () => void }) {
   const save = (form: FormData) => {
-    const weightG = Number(text(form, 'weightG'))
+    const remainingG = Number(text(form, 'remainingG'))
     const body = {
       ...Object.fromEntries(['name', 'roaster', 'origin', 'variety', 'process', 'tastingNotes'].map((k) => [k, text(form, k)])),
       roastedOn: text(form, 'roastedOn') || null,
       restFromDays: Number(text(form, 'restFromDays')),
       restToDays: Number(text(form, 'restToDays')),
-      weightG,
-      remainingG: bean ? Number(text(form, 'remainingG')) : weightG,
+      weightG: Number(text(form, 'weightG')),
+      // 화면의 재고는 오래된 값일 수 있어 직접 고쳤을 때만 보낸다. 빠지면 서버가 현재 재고를 유지한다.
+      ...(bean && remainingG !== bean.remainingG && { remainingG }),
     }
     return bean ? act('PUT', `/beans/${bean.id}`, body) : act('POST', '/beans', body)
   }

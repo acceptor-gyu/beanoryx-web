@@ -12,7 +12,7 @@ export interface Data {
   brews: BrewLog[]
 }
 
-/** 요청을 보내고 화면 데이터를 새로 읽는다. 성공하면 true. */
+/** 요청을 보내고 화면 데이터를 새로 읽는다. 저장됐으면 새로 읽기에 실패해도 true. */
 export type Act = (method: string, path: string, body?: unknown) => Promise<boolean>
 
 const TABS = { beans: '원두', recipes: '레시피', brews: '기록', grinder: '분쇄도' } as const
@@ -33,31 +33,40 @@ async function load(): Promise<Data> {
   return { beans, prices, recipes, brews }
 }
 
+const messageOf = (e: unknown) => (e instanceof Error ? e.message : String(e))
+
 export function App() {
   const [tab, setTab] = useState(readTab)
   const [data, setData] = useState<Data>()
   const [error, setError] = useState('')
   const [draft, setDraft] = useState<BrewDraft>()
 
-  const run = useCallback(async (work: () => Promise<unknown>) => {
+  const refresh = useCallback(async (notice = '') => {
     try {
-      await work()
       setData(await load())
       setError('')
-      return true
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e))
-      return false
+      setError(notice + messageOf(e))
     }
   }, [])
-  const act: Act = (method, path, body) => run(() => send(method, path, body))
+  const act: Act = async (method, path, body) => {
+    try {
+      await send(method, path, body)
+    } catch (e) {
+      setError(messageOf(e))
+      return false
+    }
+    // 이미 저장됐으므로 여기서 실패로 알리면 다시 저장해 기록이 중복된다.
+    await refresh('변경한 내용은 저장됐지만 목록을 새로 읽지 못했습니다. ')
+    return true
+  }
 
   useEffect(() => {
-    void run(async () => {})
+    void refresh()
     const onHash = () => setTab(readTab())
     addEventListener('hashchange', onHash)
     return () => removeEventListener('hashchange', onHash)
-  }, [run])
+  }, [refresh])
 
   const startLog = (recipe?: Recipe, seconds: number | null = null) =>
     setDraft({
@@ -80,7 +89,7 @@ export function App() {
       <main>
         {error && (
           <p className="error" role="alert">
-            {error} <button onClick={() => void run(async () => {})}>새로고침</button>
+            {error} <button onClick={() => void refresh()}>새로고침</button>
           </p>
         )}
         {!data && !error && <p>불러오는 중</p>}
